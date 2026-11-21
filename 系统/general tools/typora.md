@@ -53,7 +53,7 @@
 
 ### 插件
 
-- 安装[typora_plugin](https://github.com/obgnail/typora_plugin/releases)（用everything搜window.html，打开所在目录把**解压出来的plugin文件夹**复制进去，然后进入/plugin/bin目录运行ps1脚本）
+- 安装[typora_plugin](https://github.com/obgnail/typora_plugin/releases)（用everything搜window.html，打开所在目录把**解压出来的plugin文件夹**复制进去，然后进入/plugin/bin目录运行ps1脚本。typora更新后也是同样的方法恢复安装）
 
   - 关掉自动编号，中文括号配对功能
 
