@@ -39,6 +39,7 @@ irm https://get.scoop.sh | iex
    scoop bucket add java
    scoop bucket add versions
    scoop bucket add nonportable
+   scoop bucket add sysinternals
    scoop bucket add nirsoft-alternative https://github.com/ScoopInstaller/Nirsoft.git
    scoop update
    ```
