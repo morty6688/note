@@ -1,5 +1,7 @@
 # Scoop
 
+[返回优先事项](优先事项.md)
+
 ### 基本安装
 
 #### 安装
@@ -29,8 +31,8 @@ irm https://get.scoop.sh | iex
    ```
 
    - PowerShell 7 当前包名是 `pwsh`，不是 `powershell`。
-   - [git配置与问题记录](../../general%20tools/git/config&problem.md)，完成基本配置。
-   - [win terminal配置](win_terminal.md)：备份原配置，安装、配置并验证 Scoop 版能正常启动后，再卸载商店版。
+   - [git配置与问题记录](../general%20tools/git/config&problem.md)，完成基本配置。
+   - [win terminal配置](software/win_terminal.md)：备份原配置，安装、配置并验证 Scoop 版能正常启动后，再卸载商店版。
    - 取消 Scoop 代理：`scoop config rm proxy`；取消 Git 代理：`git config --global --unset http.proxy`。
 
 2. 添加仓库
@@ -46,8 +48,8 @@ irm https://get.scoop.sh | iex
    
 3. 进阶配置
 
-   - [git配置与问题记录](../../general%20tools/git/config&problem.md)，完成进阶配置
-   - PowerShell 7：更新自身时切换到 Windows PowerShell 5.1，执行 `scoop update pwsh`。同时记得设置两个powershell的别名，见[powershell](powershell.md)
+   - [git配置与问题记录](../general%20tools/git/config&problem.md)，完成进阶配置
+   - PowerShell 7：更新自身时切换到 Windows PowerShell 5.1，执行 `scoop update pwsh`。同时记得设置两个powershell的别名，见[powershell](software/powershell.md)
    - 在vs code里select default profile：git bash
 
 4. aria2
@@ -169,9 +171,9 @@ si ripgrep make pandoc latex switchhosts telnet innounp orange dbeaver
 - maven换源（~/.m2）：
 
   - 阿里云仓库：[链接](https://maven.aliyun.com/)
-  - 配置文件：[settings.xml](resources/settings.xml)
+  - 配置文件：[settings.xml](software/resources/settings.xml)
 
-- gradle代理（放到gradle user home/.gradle）：[gradle.properties](resources/gradle.properties)
+- gradle代理（放到gradle user home/.gradle）：[gradle.properties](software/resources/gradle.properties)
 
 - （可选）visualvm启动：
 
@@ -700,7 +702,7 @@ si ripgrep make pandoc latex switchhosts telnet innounp orange dbeaver
     ```
     wsl --install
     ```
-  - （可选）数据库及中间件配置见[docker_env_win](../../general%20tools/docker_desktop/docker_env_win.md)
+  - （可选）数据库及中间件配置见[docker_env_win](../general%20tools/docker_desktop/docker_env_win.md)
 
 #### 注意事项
 
