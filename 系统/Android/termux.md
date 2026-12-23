@@ -45,23 +45,6 @@ Markdown 笔记等需要用其他 App 打开的文件，可以放在文件管理
 cd ~/storage/shared/Documents && mkdir -p project && cd project
 ```
 
-#### 代理
-
-如果 FlClash 已经接管 Termux 的流量，且可以正常访问 GitHub，就跳过这一步。
-
-需要手动指定代理时，先确认手机上的 SOCKS 或混合端口。这里用 `1130`，由代理解析域名。Git 的 `http.proxy` 同时适用于 HTTP 和 HTTPS，不影响 SSH。
-
-```bash
-git config --global http.proxy socks5h://127.0.0.1:1130
-```
-
-不再需要时，取消全局代理。第二行清理旧笔记里多写的 `https.proxy`，没有配置过可以跳过。
-
-```bash
-git config --global --unset-all http.proxy
-git config --global --unset-all https.proxy
-```
-
 #### SSH
 
 先检查是否已有默认的 Ed25519 密钥。已有密钥就复用，避免覆盖私钥。

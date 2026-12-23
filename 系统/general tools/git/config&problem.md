@@ -26,18 +26,6 @@
     git config --global core.autocrlf input
     ```
 
-- 代理
-
-  ```
-  git config --global http.proxy 'socks5://127.0.0.1:1130'
-  ```
-
-  - 取消代理：
-
-    ```
-    git config --global --unset http.proxy
-    ```
-
 - 配置 ssh-key：先检查 `~/.ssh` 是否已有密钥，不要覆盖已有密钥；没有时再生成。将 `.pub` 公钥添加到 [GitHub SSH keys](https://github.com/settings/keys)，不要上传私钥。
 
   ```
@@ -175,22 +163,6 @@
   # vscode
   alias cz='code ~/.zshrc'
   
-  # proxy
-  proxy () {
-    export http_proxy="http://127.0.0.1:1130"
-    export https_proxy=$http_proxy
-    export socks5_proxy="socks5://127.0.0.1:1130"
-    echo "HTTP Proxy on"
-  }
-  
-  # noproxy
-  noproxy () {
-    unset http_proxy
-    unset https_proxy
-    unset socks5_proxy
-    echo "HTTP Proxy off"
-  }
-  
   # npm alias
   alias nin='npm init'
   alias ni='npm install -D'
@@ -241,10 +213,10 @@
   alias cdx='codex'
   ```
   
-  - 测试代理可以用：
+  - 测试网络连通性：
   
     ```
-    curl www.google.com
+    curl https://www.google.com
     ```
 
 

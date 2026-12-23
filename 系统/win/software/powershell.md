@@ -53,11 +53,6 @@
   function sin { scoop install $args }
   function sui { scoop uninstall $args }
   function se { scoop search $args }
-  
-  # proxy
-  $proxy = "http://127.0.0.1:1130"
-  $env:HTTP_PROXY = $proxy
-  $env:HTTPS_PROXY = $proxy
   ```
 
   - 注意`sli`和`sin`命令相比bash版本多了一个字母，不过一般也不会用这两个命令。powershell里主要用`sup`和`scu`。
@@ -80,7 +75,7 @@
 - 保留所有 PowerShell 内置别名。冲突的快捷命令增加一个字母：`gin → gini`（git init）、`gc → gcl`（git clone）、`gp → gpl`（git pull）、`gu → gup`（git push）、`gm → gme`（git merge）、`gcm → gcmt`（git commit）、`ni → nin`（npm install -D）；原来的 npm init 使用 `nini`。
 - Scoop 仍使用 `sli` / `sin`，保留内置 `sl` / `si`；新增 `sho` / `suh`。
 - `nb` 使用 `npm run build`，`yui` 使用 `yarn remove`，修正 Bash 示例中的命令写法。
-- `cz` 编辑 zsh 配置，`cprof` 编辑当前 PowerShell 配置。`proxy` / `noproxy` 只修改当前会话的代理环境变量。
+- `cz` 编辑 zsh 配置，`cprof` 编辑当前 PowerShell 配置。
 - zsh 的 history、completion、bindkey 和 `ls --color=auto` 属于 shell 自身配置，不直接移植到 PowerShell。
 
 ```powershell
@@ -134,18 +129,6 @@ function oc { opencode @args }
 function mm { mimo @args }
 function cdx { codex @args }
 function cprof { code $PROFILE @args }
-function proxy {
-    $env:HTTP_PROXY = 'http://127.0.0.1:1130'
-    $env:HTTPS_PROXY = $env:HTTP_PROXY
-    $env:SOCKS5_PROXY = 'socks5://127.0.0.1:1130'
-    Write-Output 'HTTP Proxy on'
-}
-function noproxy {
-    'HTTP_PROXY', 'HTTPS_PROXY', 'SOCKS5_PROXY' | ForEach-Object {
-        Remove-Item "Env:$_" -ErrorAction SilentlyContinue
-    }
-    Write-Output 'HTTP Proxy off'
-}
 # END shell shortcuts
 ```
 

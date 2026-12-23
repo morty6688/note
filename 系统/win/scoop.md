@@ -13,19 +13,10 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 irm https://get.scoop.sh | iex
 ```
 
-0. 如果首次安装需要代理，先启动本地代理，用下面的命令替代上面的 `irm` 安装命令：
+1. 安装 Git、添加 extras、安装 PowerShell 7 和 Terminal：
 
    ```powershell
-   Invoke-RestMethod https://get.scoop.sh -Proxy 'http://127.0.0.1:1130' -OutFile "$env:TEMP\scoop-install.ps1"
-   & "$env:TEMP\scoop-install.ps1" -Proxy 'http://127.0.0.1:1130'
-   ```
-
-1. 安装后先配置代理，再安装 Git、添加 extras、安装 PowerShell 7 和 Terminal（不使用代理时跳过代理命令）：
-
-   ```powershell
-   scoop config proxy 127.0.0.1:1130
    scoop install git
-   git config --global http.proxy 'socks5://127.0.0.1:1130'
    scoop bucket add extras
    scoop install pwsh windows-terminal
    ```
@@ -33,7 +24,6 @@ irm https://get.scoop.sh | iex
    - PowerShell 7 当前包名是 `pwsh`，不是 `powershell`。
    - [git配置与问题记录](../general%20tools/git/config&problem.md)，完成基本配置。
    - [win terminal配置](software/win_terminal.md)：备份原配置，安装、配置并验证 Scoop 版能正常启动后，再卸载商店版。
-   - 取消 Scoop 代理：`scoop config rm proxy`；取消 Git 代理：`git config --global --unset http.proxy`。
 
 2. 添加仓库
 
@@ -173,7 +163,7 @@ si ripgrep make pandoc latex switchhosts telnet innounp orange dbeaver
   - 阿里云仓库：[链接](https://maven.aliyun.com/)
   - 配置文件：[settings.xml](software/resources/settings.xml)
 
-- gradle代理（放到gradle user home/.gradle）：[gradle.properties](software/resources/gradle.properties)
+- Gradle 用户配置：将 [gradle.properties](software/resources/gradle.properties) 放到 Gradle 用户目录（默认为 `~/.gradle`）。
 
 - （可选）visualvm启动：
 
@@ -404,20 +394,6 @@ si ripgrep make pandoc latex switchhosts telnet innounp orange dbeaver
     npm list -g
     ```
 
-  - npm代理
-
-    ```
-    npm config set proxy http://127.0.0.1:1130
-    npm config set https-proxy http://127.0.0.1:1130
-    ```
-
-    - 取消代理
-
-      ```
-      npm config rm proxy
-      npm config rm https-proxy
-      ```
-
   - ~~镜像~~
 
     ```
@@ -430,20 +406,6 @@ si ripgrep make pandoc latex switchhosts telnet innounp orange dbeaver
     npm install -g pnpm
     ```
 
-    - 代理
-
-      ```
-      pnpm config set proxy http://127.0.0.1:1130
-      pnpm config set https-proxy http://127.0.0.1:1130
-      ```
-
-      - 取消代理
-
-        ```
-        pnpm config delete proxy
-        pnpm config delete https-proxy
-        ```
-
     - 缓存清除（适用于下载不完整的时候，比如electron postinstall失败）
 
       ```
@@ -455,20 +417,6 @@ si ripgrep make pandoc latex switchhosts telnet innounp orange dbeaver
     ```
     npm install -g yarn
     ```
-
-    - 代理
-
-      ```
-      yarn config set proxy http://127.0.0.1:1130
-      yarn config set https-proxy http://127.0.0.1:1130
-      ```
-
-      - 取消代理
-
-        ```
-        yarn config delete proxy
-        yarn config delete https-proxy
-        ```
 
   - bun
 
